@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>學跡 LearnTrace 教師互動學習中心</title>
+<style>
+:root { --ink:#0F172A; --ink2:#475569; --brand:#4E4F6E; --brand8:#33344A; --soft:#EDF2F7; --line:#E2E8F0; --accent:#6941C6; --ok:#3F7A2E;
+  --c-before:#0E7490; --c-during:#B54708; --c-ai:#6941C6; --c-after:#3F7A2E; --c-analysis:#1259C2; }
+* { box-sizing:border-box; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); min-height:100vh;
+  background:radial-gradient(900px 600px at 12% 0%,rgba(147,181,207,.32),transparent 60%) fixed,radial-gradient(800px 600px at 95% 10%,rgba(116,117,155,.2),transparent 60%) fixed,#F8FAFC; }
+button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; -webkit-tap-highlight-color:transparent; }
+.wrap { max-width:1120px; margin:0 auto; padding:28px 20px 80px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+.logo i { width:30px; height:30px; border-radius:50%; background:conic-gradient(from 200deg,#93b5cf,#74759b,#4E4F6E,#93b5cf); box-shadow:inset 0 0 0 7px #fff, 0 0 0 1px var(--line); }
+.meter { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink2); }
+.meter b { color:var(--ink); } .meter span.bar { width:120px; height:8px; border-radius:8px; background:#dfe5ee; overflow:hidden; display:block; } .meter span.bar i { display:block; height:100%; background:var(--ok); border-radius:8px; transition:width .5s; }
+.meter button { text-decoration:underline; text-underline-offset:3px; color:var(--ink2); font-size:14px; min-height:44px; }
+h1 { font:800 clamp(28px,4.6vw,44px)/1.2 "Noto Serif TC","Source Serif 4",serif; margin:44px 0 6px; letter-spacing:.01em; }
+.sub { color:var(--ink2); margin:0 0 22px; font-size:17px; }
+.search { position:relative; max-width:640px; }
+.search input { width:100%; height:56px; padding:0 20px 0 52px; border-radius:18px; border:1px solid var(--line); background:rgba(255,255,255,.8); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); font:inherit; font-size:17px; color:var(--ink); box-shadow:0 8px 30px rgba(15,23,42,.06); outline:none; }
+.search input:focus { border-color:var(--brand); box-shadow:0 0 0 4px rgba(78,79,110,.16); }
+.search svg { position:absolute; left:18px; top:17px; color:var(--ink2); }
+.results { position:absolute; left:0; right:0; top:62px; z-index:5; padding:8px; border-radius:18px; background:rgba(255,255,255,.96); box-shadow:0 20px 60px rgba(15,23,42,.18); display:none; max-height:60vh; overflow:auto; }
+.results.on { display:block; } .results button { display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left; padding:12px 14px; border-radius:12px; min-height:48px; }
+.results button:hover, .results button.on { background:var(--soft); } .results small { color:var(--ink2); white-space:nowrap; }
+.results p { margin:10px 14px; color:var(--ink2); }
+.three { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:16px; margin:34px 0 18px; }
+.door { position:relative; text-align:left; padding:24px; border-radius:26px; background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(18px) saturate(1.3); backdrop-filter:blur(18px) saturate(1.3); border:1px solid rgba(255,255,255,.95); box-shadow:0 10px 36px rgba(15,23,42,.08); transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s; min-height:176px; display:flex; flex-direction:column; }
+.door:hover { transform:translateY(-3px); box-shadow:0 18px 50px rgba(15,23,42,.14); } .door:active { transform:scale(.985); }
+.door.main { background:linear-gradient(140deg,#4E4F6E,#33344A); color:#fff; border-color:transparent; }
+.door k { font-size:13px; font-weight:700; opacity:.7; letter-spacing:.08em; } .door h2 { margin:6px 0 6px; font-size:24px; line-height:1.3; } .door p { margin:0; opacity:.82; font-size:15.5px; }
+.door .go { margin-top:auto; padding-top:16px; font-weight:700; display:flex; align-items:center; gap:6px; } .door .tag { position:absolute; right:18px; top:18px; font-size:12.5px; padding:3px 10px; border-radius:999px; background:rgba(63,122,46,.14); color:var(--ok); font-weight:700; } .door.main .tag { background:rgba(255,255,255,.2); color:#fff; }
+.stages { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; } .stages button { font-size:13px; padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.16); color:#fff; min-height:32px; } .stages button:hover { background:rgba(255,255,255,.3); }
+h3 { font-size:15px; color:var(--ink2); margin:34px 0 12px; font-weight:700; letter-spacing:.04em; }
+.intents { display:flex; flex-wrap:wrap; gap:10px; } .intents button { padding:11px 18px; border-radius:999px; background:rgba(255,255,255,.8); border:1px solid var(--line); font-weight:600; min-height:46px; transition:background .2s,transform .2s; } .intents button:hover { background:#fff; transform:translateY(-1px); border-color:var(--brand); }
+.cats { display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:0; z-index:3; padding:10px 0; margin:0 -4px; }
+.cats button { padding:8px 16px; border-radius:999px; font-weight:700; font-size:15px; background:rgba(255,255,255,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid var(--line); min-height:42px; } .cats button.on { background:var(--brand); color:#fff; border-color:var(--brand); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+.g { text-align:left; padding:16px 16px 12px; border-radius:20px; background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.95); box-shadow:0 6px 22px rgba(15,23,42,.06); display:flex; flex-direction:column; gap:10px; border-left:5px solid var(--c); }
+.g b { font-size:17px; line-height:1.4; } .g small { color:var(--ink2); display:flex; gap:8px; align-items:center; } .g small em { font-style:normal; color:var(--ok); font-weight:700; }
+.g div { display:flex; gap:8px; margin-top:auto; } .g div button { flex:1; padding:9px 0; border-radius:12px; font-weight:700; font-size:15px; min-height:44px; background:var(--soft); } .g div button.p { background:var(--brand); color:#fff; } .g div button:hover { filter:brightness(.96); }
+.note { margin-top:44px; padding:16px 18px; border-radius:18px; background:rgba(255,255,255,.6); color:var(--ink2); font-size:14.5px; }
+@media (max-width:860px) { .three { grid-template-columns:1fr; } h1 { margin-top:28px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style></head><body>
+<div class="wrap">
+  <header><div class="logo"><i></i>學跡 LearnTrace　教師互動學習中心</div>
+    <div class="meter"><span>已練習 <b id="n">0</b>／<span id="all">0</span></span><span class="bar"><i id="bar" style="width:0"></i></span><button id="reset">重設</button></div></header>
+  <h1>直接動手，學會用學跡</h1>
+  <p class="sub">這裡是模擬的教師端，放心點。全部是假資料，不會影響正式平台。</p>
+  <div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="想做什麼？例如：怎麼讓學生加入、怎麼換組長" autocomplete="off"><div class="results" id="res"></div></div>
+  <div class="three">
+    <button class="door main" data-go="lesson" data-mode="do"><span class="tag" id="t-lesson"></span><k>A　完整情境</k><h2>跟著上一堂課</h2><p>從選課、分組、開 QR、收回答，到課後回顧，走完一整堂。</p><div class="stages" id="stages"></div><span class="go">開始 →</span></button>
+    <button class="door" data-jump="guides"><k>B　10～30 秒</k><h2>快速操作指南</h2><p>只想確認一個功能怎麼用，看示範或自己點一次。</p><span class="go">找功能 ↓</span></button>
+    <button class="door" data-free="1"><k>C　不限順序</k><h2>自由探索</h2><p>完整的模擬教師端，想點哪裡就點哪裡。</p><span class="go">進去逛逛 →</span></button>
+  </div>
+  <h3>我想…</h3><div class="intents" id="intents"></div>
+  <h3 id="guides">快速操作指南</h3><div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+  <h3>情境挑戰　不給逐步提示，自己完成</h3><div class="grid" id="chal"></div>
+  <p class="note">這個網站跟正式平台完全分開：不連學生資料庫、不會真的開課、QR 是假的、不呼叫 AI、不需要登入。練習進度只記在這台裝置的瀏覽器。</p>
+</div>
+<script>window.LT_ROOT="/learntrace-teacher-guide"</script><script src="guides.js"></script>
+<script>
+(function () {
+  var R = window.LT_ROOT || '', D = window.LT_GUIDES, G = D.guides, LS = 'lt.guide.progress', SS = 'lt.guide.run';
+  var prog = JSON.parse(localStorage.getItem(LS) || '{}'), $ = function (id) { return document.getElementById(id); };
+  var quick = Object.keys(G).filter(function (id) { return G[id].steps && G[id].cat !== 'lesson'; });
+  function start(id, mode, i) { var g = G[id]; sessionStorage.setItem(SS, JSON.stringify({ id: id, i: i || 0, mode: mode, playing: mode === 'watch', catchup: !!i })); var a = g.challenge ? g.challenge.route : (g.steps[0].route || '/home'); if (i) { for (var k = i; k >= 0; k--) if (g.steps[k].route) { a = g.steps[k].route; break; } } location.assign(R + a); }
+  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  var done = quick.filter(function (id) { return prog[id]; }).length + (prog.lesson ? 1 : 0);
+  $('n').textContent = done; $('all').textContent = quick.length + 1; $('bar').style.width = Math.round(done / (quick.length + 1) * 100) + '%';
+  if (prog.lesson) $('t-lesson').textContent = '已完成'; else $('t-lesson').remove();
+  $('stages').innerHTML = G.lesson.stages.map(function (s) { return '<button data-stage="' + s[1] + '">' + esc(s[0]) + '</button>'; }).join('');
+  $('intents').innerHTML = D.intents.map(function (x) { return '<button data-go="' + x[1] + '" data-mode="do">' + esc(x[0]) + '</button>'; }).join('') + '<button data-focus="1">查詢特定功能</button>';
+  var cat = 'all';
+  function cats() { $('cats').innerHTML = [['all', '全部']].concat(D.cats).map(function (c) { return '<button class="' + (c[0] === cat ? 'on' : '') + '" data-cat="' + c[0] + '">' + c[1] + '</button>'; }).join(''); }
+  function card(id) { var g = G[id]; return '<div class="g" style="--c:var(--c-' + g.cat + ',#4E4F6E)"><b>' + esc(g.title) + '</b><small>' + (g.steps ? g.steps.length + ' 步・約 ' + Math.max(10, g.steps.length * 6) + ' 秒' : '約 ' + g.min + ' 分鐘') + (prog[id] ? '<em>✓ 練習過</em>' : '') + '</small><div>' + (g.steps ? '<button data-go="' + id + '" data-mode="watch">▶ 看示範</button><button class="p" data-go="' + id + '" data-mode="do">自己操作</button>' : '<button class="p" data-go="' + id + '" data-mode="challenge">接受挑戰</button>') + '</div></div>'; }
+  function grid() { $('grid').innerHTML = quick.filter(function (id) { return cat === 'all' || G[id].cat === cat; }).map(card).join(''); }
+  cats(); grid(); $('chal').innerHTML = Object.keys(G).filter(function (id) { return G[id].challenge; }).map(card).join('');
+  /* 搜尋：比對標題、老師平常的說法、每一步的提示 */
+  function score(g, q) { var s = 0, words = q.replace(/[？?，。、怎麼如何要想我可以嗎呢的]/g, ' ').split(/\s+/).filter(Boolean); if (!words.length) words = [q];
+    var hay = [g.title].concat(g.ask || []), body = (g.steps || []).map(function (x) { return x.say; }).join(' ');
+    words.forEach(function (w) { hay.forEach(function (h, k) { if (h.indexOf(w) >= 0 || (w.length > 1 && w.indexOf(h) >= 0)) s += k ? 6 : 10; }); if (body.indexOf(w) >= 0) s += 2; });
+    hay.forEach(function (h) { for (var k = 0; k < q.length - 1; k++) if (h.indexOf(q.substr(k, 2)) >= 0) s += 1; }); return s; }
+  var sel = 0, hits = [];
+  function search() { var q = $('q').value.trim(), r = $('res'); if (!q) { r.classList.remove('on'); return; }
+    hits = quick.concat(['lesson']).map(function (id) { return [score(G[id], q), id]; }).filter(function (x) { return x[0] > 2; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 7).map(function (x) { return x[1]; }); sel = 0;
+    r.innerHTML = hits.length ? hits.map(function (id, k) { return '<button class="' + (k ? '' : 'on') + '" data-go="' + id + '" data-mode="watch"><span>' + esc(G[id].title) + '</span><small>▶ 看示範</small></button>'; }).join('') : '<p>找不到。換個說法試試，例如「分組」「QR」「學習目標」。</p>'; r.classList.add('on'); }
+  $('q').addEventListener('input', search);
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter' && hits[sel]) start(hits[sel], 'watch'); if (e.key === 'Escape') { $('q').value = ''; search(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % (hits.length || 1); [].forEach.call($('res').children, function (b, k) { b.classList.toggle('on', k === sel); }); } });
+  document.addEventListener('click', function (e) {
+    var st = e.target.closest('[data-stage]'); if (st) { e.stopPropagation(); return start('lesson', 'do', +st.dataset.stage); }
+    var b = e.target.closest('[data-go],[data-cat],[data-free],[data-jump],[data-focus]'); if (!b) { if (!e.target.closest('.search')) $('res').classList.remove('on'); return; }
+    if (b.dataset.go) start(b.dataset.go, b.dataset.mode || 'watch');
+    else if (b.dataset.cat) { cat = b.dataset.cat; cats(); grid(); }
+    else if (b.dataset.free) { sessionStorage.setItem(SS, JSON.stringify({ mode: 'free' })); location.assign(R + '/home'); }
+    else if (b.dataset.jump) document.getElementById(b.dataset.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    else if (b.dataset.focus) { $('q').focus(); scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  $('reset').onclick = function () { if (confirm('把模擬資料與練習進度都清掉，回到一開始？')) { localStorage.clear(); sessionStorage.clear(); location.reload(); } };
+  /* 專屬連結：/guide/grouping 或 /guide/?g=grouping（&mode=do 直接練習） */
+  var u = new URLSearchParams(location.search), want = u.get('g');
+  if (want) { var id = G[want] ? want : Object.keys(G).filter(function (k) { return G[k].path === want; })[0]; if (id) start(id, u.get('mode') || 'watch'); }
+  else sessionStorage.removeItem(SS);
+})();
+</script></body></html>

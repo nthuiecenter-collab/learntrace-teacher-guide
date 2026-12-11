@@ -1,0 +1,6 @@
+:HL["/learntrace-teacher-guide/_next/static/chunks/35ghho4qhc6kd.css","style"]
+:HL["/learntrace-teacher-guide/_next/static/chunks/1bv7216n9qyr6.css","style"]
+:HL["/learntrace-teacher-guide/_next/static/chunks/1cdt6b9bn-ley.css","style"]
+:HL["/learntrace-teacher-guide/_next/static/chunks/0_ex1_rhcrf2u.css","style"]
+:HL["data:text/css,","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"settings","param":null,"prefetchHints":4192,"slots":{"children":{"name":"term","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"klOp6GpTGkzz42q8fr_yz"}
